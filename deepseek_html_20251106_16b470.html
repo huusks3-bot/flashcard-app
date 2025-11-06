@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcard App - Học Thông Minh</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <header>
+            <h1>🎴 Flashcard Master</h1>
+            <p>Học mọi thứ qua flashcard thông minh</p>
+        </header>
+
+        <!-- FLASHCARD SECTION -->
+        <section class="flashcard-section">
+            <h2>📖 Học với Flashcard</h2>
+            <div class="flashcard" onclick="flipCard()">
+                <div class="flashcard-inner">
+                    <div class="flashcard-front">
+                        <h3 id="question">Câu hỏi sẽ hiện ở đây</h3>
+                        <p class="hint">👆 Click để xem đáp án</p>
+                    </div>
+                    <div class="flashcard-back">
+                        <h3 id="answer">Đáp án sẽ hiện ở đây</h3>
+                        <div class="difficulty-buttons">
+                            <button class="btn-easy" onclick="rateCard('easy')">😊 Dễ</button>
+                            <button class="btn-medium" onclick="rateCard('medium')">😐 Trung bình</button>
+                            <button class="btn-hard" onclick="rateCard('hard')">😰 Khó</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="navigation">
+                <button class="btn-prev" onclick="prevCard()">⬅️ Thẻ trước</button>
+                <span id="card-counter">Thẻ 1/5</span>
+                <button class="btn-next" onclick="nextCard()">Thẻ sau ➡️</button>
+            </div>
+        </section>
+
+        <!-- QUIZ SECTION -->
+        <section class="quiz-section">
+            <h2>📝 Bài Kiểm Tra</h2>
+            <div class="quiz-controls">
+                <button class="btn-quiz" onclick="generateQuiz('multiple-choice')">🎯 Trắc Nghiệm</button>
+                <button class="btn-quiz" onclick="generateQuiz('true-false')">✅ Đúng/Sai</button>
+                <button class="btn-quiz" onclick="resetQuiz()">🔄 Làm Lại</button>
+            </div>
+
+            <div id="quiz-container" class="quiz-container">
+                <p>Chọn loại câu hỏi để bắt đầu!</p>
+            </div>
+
+            <div id="quiz-result" class="quiz-result"></div>
+        </section>
+
+        <!-- PROGRESS SECTION -->
+        <section class="progress-section">
+            <h2>📊 Tiến Độ Học Tập</h2>
+            <div class="progress-stats">
+                <div class="stat-card">
+                    <h3>Đã học</h3>
+                    <p id="learned-count">0 thẻ</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Điểm số</h3>
+                    <p id="score">0 điểm</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Thành tích</h3>
+                    <p id="achievement">Mới bắt đầu</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
